@@ -13,7 +13,7 @@ onMounted(() => {
   <div>
     <NuxtRouteAnnouncer />
     <NuxtLayout>
-      <NuxtPage transition="page-fade" />
+      <NuxtPage :transition="{ name: 'page-fade' }" />
     </NuxtLayout>
     <UToaster />
   </div>
