@@ -21,6 +21,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  const prisma = await getPrisma(event)
   const course = await prisma.course.create({
     data: { userId: user.id, ...parsed.data }
   })

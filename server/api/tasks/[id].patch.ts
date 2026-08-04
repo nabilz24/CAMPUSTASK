@@ -25,6 +25,7 @@ export default defineEventHandler(async (event) => {
 
   const { courseId, dueDate, ...rest } = parsed.data
 
+  const prisma = await getPrisma(event)
   if (courseId) {
     const course = await prisma.course.findFirst({
       where: { id: courseId, userId: user.id }

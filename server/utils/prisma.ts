@@ -1,11 +1,36 @@
-import { createRequire } from 'node:module'
+import { PrismaClient } from '@prisma/client'
+import type { D1Database } from '@cloudflare/workers-types'
+import type { H3Event } from 'h3'
 
-const require = createRequire(import.meta.url)
+interface CloudflareContext {
+  cloudflare?: { env?: { DB?: D1Database } }
+}
 
-// @prisma/client adalah CommonJS (default.js memakai spread), sehingga named
-// export tidak terdeteksi oleh Node ESM. Gunakan require() untuk kompatibilitas.
-const { PrismaClient } = require('@prisma/client') as typeof import('@prisma/client')
+let localClient: PrismaClient | null = null
+const d1Clients = new WeakMap<object, PrismaClient>()
 
-const prisma = new PrismaClient()
+export async function getPrisma(event: H3Event): Promise<PrismaClient> {
+  const cf = (event.context as unknown as CloudflareContext).cloudflare
+  const db = cf?.env?.DB
 
-export { prisma }
+  if (db) {
+    let client = d1Clients.get(db)
+    if (!client) {
+      const { PrismaD1 } = await import('@prisma/adapter-d1')
+      client = new PrismaClient({ adapter: new PrismaD1(db) })
+      d1Clients.set(db, client)
+    }
+    return client
+  }
+
+  if (!localClient) {
+    // Specifier non-literal agar adapter native (better-sqlite3) TIDAK di-bundle
+    // ke worker Cloudflare — hanya dipakai saat dev lokal di Node.
+    const pkg = ['@prisma', 'adapter-better-sqlite3'].join('/')
+    const { PrismaBetterSQLite3 } = await import(pkg)
+    localClient = new PrismaClient({
+      adapter: new PrismaBetterSQLite3({ url: 'file:./prisma/dev.db' })
+    })
+  }
+  return localClient
+}

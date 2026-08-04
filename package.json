@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@nuxt/ui": "^3.1.0",
+    "@prisma/adapter-better-sqlite3": "^6.19.3",
+    "@prisma/adapter-d1": "^6.19.3",
     "@prisma/client": "^6.10.0",
     "bcryptjs": "^3.0.2",
     "dayjs": "^1.11.13",
@@ -25,6 +27,7 @@
     "zod": "^3.25.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260804.1",
     "@iconify-json/lucide": "^1.2.121",
     "prisma": "^6.10.0",
     "tsx": "^4.19.0"
@@ -35,6 +38,7 @@
     "esbuild@0.28.1": true,
     "@prisma/client@6.19.3": true,
     "@prisma/engines@6.19.3": true,
-    "prisma@6.19.3": true
+    "prisma@6.19.3": true,
+    "better-sqlite3@11.10.0": true
   }
 }

@@ -19,6 +19,7 @@ export default defineEventHandler(async (event) => {
 
   const { email, password } = parsed.data
 
+  const prisma = await getPrisma(event)
   const user = await prisma.user.findUnique({ where: { email } })
   if (!user) {
     throw createError({ statusCode: 401, message: 'Email atau password salah' })
@@ -29,7 +30,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, message: 'Email atau password salah' })
   }
 
-  const session = await createSession(user.id)
+  const session = await createSession(event, user.id)
   setSessionCookie(event, session.token)
 
   return { id: user.id, name: user.name, email: user.email }

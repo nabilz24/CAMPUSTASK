@@ -1,10 +1,12 @@
 import { randomBytes } from 'node:crypto'
 import { getCookie, setCookie, deleteCookie, type H3Event } from 'h3'
+import { getPrisma } from './prisma'
 
 const SESSION_COOKIE = 'campustask_session'
 const SESSION_DURATION_SECONDS = 60 * 60 * 24 * 7 // 7 hari
 
-export async function createSession(userId: string) {
+export async function createSession(event: H3Event, userId: string) {
+  const prisma = await getPrisma(event)
   const token = randomBytes(32).toString('hex')
   return prisma.session.create({
     data: {
@@ -30,6 +32,7 @@ export function clearSessionCookie(event: H3Event) {
 }
 
 export async function getSessionUser(event: H3Event) {
+  const prisma = await getPrisma(event)
   const token = getCookie(event, SESSION_COOKIE)
   if (!token) return null
 
@@ -49,6 +52,7 @@ export async function getSessionUser(event: H3Event) {
 }
 
 export async function destroySession(event: H3Event) {
+  const prisma = await getPrisma(event)
   const token = getCookie(event, SESSION_COOKIE)
   if (token) {
     await prisma.session.deleteMany({ where: { token } })

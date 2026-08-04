@@ -26,6 +26,7 @@ export default defineEventHandler(async (event) => {
 
   const { name, currentPassword, newPassword } = parsed.data
 
+  const prisma = await getPrisma(event)
   const data: { name?: string; passwordHash?: string } = {}
 
   if (name !== undefined) {

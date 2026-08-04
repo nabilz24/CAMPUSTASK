@@ -22,6 +22,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  const prisma = await getPrisma(event)
   const existing = await prisma.course.findFirst({
     where: { id, userId: user.id }
   })

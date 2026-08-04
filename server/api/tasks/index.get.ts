@@ -4,6 +4,7 @@ export default defineEventHandler(async (event) => {
   const user = requireUser(event)
   const query = getQuery(event)
 
+  const prisma = await getPrisma(event)
   const where: Prisma.TaskWhereInput = { userId: user.id }
 
   if (typeof query.courseId === 'string' && query.courseId) {

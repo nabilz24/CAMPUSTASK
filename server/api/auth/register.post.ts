@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
 
   const { name, email, password } = parsed.data
 
+  const prisma = await getPrisma(event)
   const existing = await prisma.user.findUnique({ where: { email } })
   if (existing) {
     throw createError({ statusCode: 409, message: 'Email sudah terdaftar' })
@@ -31,7 +32,7 @@ export default defineEventHandler(async (event) => {
     select: { id: true, name: true, email: true }
   })
 
-  const session = await createSession(user.id)
+  const session = await createSession(event, user.id)
   setSessionCookie(event, session.token)
 
   return user
