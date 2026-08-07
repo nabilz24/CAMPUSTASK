@@ -5,7 +5,8 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   nitro: {
-    preset: 'cloudflare_module'
+    preset: 'cloudflare_module',
+    experimental: { wasm: true }
   },
   app: {
     head: {
