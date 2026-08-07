@@ -31,6 +31,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   nitro: {
+    preset: 'cloudflare_module',
     rollupConfig: {
       plugins: [prismaWasmPlugin()]
     }
