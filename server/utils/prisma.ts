@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from '../../generated/prisma/client'
 import type { D1Database } from '@cloudflare/workers-types'
 import type { H3Event } from 'h3'
 

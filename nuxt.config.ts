@@ -1,40 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-
-function prismaWasmPlugin() {
-  return {
-    name: 'prisma-wasm-inline',
-    resolveId(source: string, importer?: string) {
-      if (!source.endsWith('.wasm') && !source.endsWith('.wasm?module')) return null
-      const file = source.replace(/\?module$/, '')
-      const resolved = source.startsWith('.') && importer
-        ? resolve(dirname(importer), file)
-        : file
-      return resolved + (source.endsWith('?module') ? '?module' : '')
-    },
-    load(id: string) {
-      const match = id.match(/^(.*\.wasm)(\?module)?$/)
-      if (!match) return null
-      const base64 = readFileSync(match[1], 'base64')
-      const bytes = `Uint8Array.from(atob("${base64}"), (c) => c.charCodeAt(0))`
-      return match[2]
-        ? `export default ${bytes}`
-        : `export default new WebAssembly.Module(${bytes})`
-    }
-  }
-}
-
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   nitro: {
-    preset: 'cloudflare_module',
-    rollupConfig: {
-      plugins: [prismaWasmPlugin()]
-    }
+    preset: 'cloudflare_module'
   },
   app: {
     head: {
