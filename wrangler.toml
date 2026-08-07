@@ -1,6 +1,6 @@
 name = "campustask"
 main = ".output/server/index.mjs"
-compatibility_date = "2025-08-01"
+compatibility_date = "2026-01-01"
 compatibility_flags = ["nodejs_compat", "enable_nodejs_fs_module", "enable_nodejs_os_module"]
 
 assets = { directory = ".output/public", binding = "ASSETS" }

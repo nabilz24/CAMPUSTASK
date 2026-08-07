@@ -6,7 +6,11 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   nitro: {
     preset: 'cloudflare_module',
-    experimental: { wasm: true }
+    experimental: { wasm: true },
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true
+    }
   },
   app: {
     head: {
