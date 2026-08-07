@@ -8,4 +8,4 @@ assets = { directory = ".output/public", binding = "ASSETS" }
 [[d1_databases]]
 binding = "DB"
 database_name = "campustask-db"
-database_id = "42cbabf6f27bee387173d506b8af9128"
+database_id = "d1258c11-82a3-4d37-b3b2-24085a9f77a0"
